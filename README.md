@@ -103,6 +103,18 @@ Correctness in this domain depends on consistent conventions. The system is fixe
 
 ---
 
+## Testing & evaluation
+
+The interpretation layer is treated as software, not a black box. Quality is measured against a fixed benchmark rather than judged ad hoc.
+
+**Benchmark set.** A curated set of 50 couple horoscopes serves as the evaluation corpus. Each chart's expected interpretation is grounded in the rules of the *Brihat Parashara Hora Shastra* (BPHS), the foundational classical Jyotish text the knowledge base is built from.
+
+**Groundedness score.** Across this set, the system reached a 98% success rate, measured as agreement between its generated interpretation and the expected BPHS-derived outcome. This captures whether retrieval surfaces the correct rule and the model's explanation stays faithful to it, rather than any claim about predictive truth.
+
+**Regression testing.** The full 50-couple set is re-run on every change to the prompt, retrieval, or corpus, so the score is confirmed to hold before a change ships. Evaluation is part of the development loop, not a one-time check.
+
+---
+
 ## What's intentionally private
 
 To keep the showcase honest about its boundaries, the following are **not** in this repository and remain proprietary:
